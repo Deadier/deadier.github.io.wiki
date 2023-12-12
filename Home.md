@@ -47,7 +47,7 @@ La fonctionnalité de comptage des pylônes uniques affiche le nombre total de p
 
 # Problèmes connus et solutions
 
-## Problème de CORS
+## [Problème de CORS](https://github.com/Deadier/deadier.github.io/issues/2)
 
 Lors de l'accès aux données JSON fournies par l'ANFR, des problèmes de CORS (Cross-Origin Resource Sharing) peuvent survenir car les réponses de l'API ne sont pas en HTTPS. 
 #### Solution 
