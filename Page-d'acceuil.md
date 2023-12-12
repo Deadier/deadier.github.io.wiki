@@ -45,7 +45,7 @@ La fonctionnalité de comptage des pylônes uniques affiche le nombre total de p
 ----------
 ### Intégration de l'API ANFR
 
-L'application "Cartographie des antennes mobiles" utilise l'API de l'Agence Nationale des Fréquences (ANFR) pour récupérer des données en temps réel sur les antennes de téléphonie mobile en France. L'API de l'ANFR offre deux versions principales : API 1.0 et API CKAN 2.0.
+L'application "Cartographie des antennes mobiles" utilise l'[API de l'Agence Nationale des Fréquences (ANFR)](https://data.anfr.fr/api) pour récupérer des données en temps réel sur les antennes de téléphonie mobile en France. L'API de l'ANFR offre deux versions principales : API 1.0 et API CKAN 2.0.
 
 #### API 1.0 de l'ANFR
 
