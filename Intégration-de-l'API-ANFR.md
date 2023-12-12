@@ -1,6 +1,6 @@
 L'application "Cartographie des antennes mobiles" utilise l'[API de l'Agence Nationale des Fréquences (ANFR)](https://data.anfr.fr/api) pour récupérer des données en temps réel sur les antennes de téléphonie mobile en France. L'API de l'ANFR offre deux versions principales : API 1.0 et API CKAN 2.0.
 
-#API 1.0 de l'ANFR
+# API 1.0 de l'ANFR
 
 **Construction de l'adresse**:
 
@@ -102,3 +102,32 @@ Pour télécharger les données, une URL spécifique est construite qui pointe v
 
 
 Cette URL permet aux utilisateurs de télécharger un fichier JSON contenant les données des antennes mobiles selon les critères spécifiés dans les paramètres de requête.
+
+# Récupération de la date de mise à jour du jeu de données de l'ANFR
+
+L'application intègre une fonctionnalité permettant aux utilisateurs de connaître la date de la dernière mise à jour du jeu de données de l'ANFR.
+
+## Requête à l'API de l'ANFR pour la date de mise à jour
+
+### Envoyer une requête à l'API
+
+L'application utilise une requête HTTP GET pour interroger l'API de l'ANFR et récupérer les informations sur les jeux de données disponibles. Voici les détails de la requête :
+
+-   **URL de requête** : `https://data.anfr.fr/d4c/api/datasets/2.0/search/`
+-   **Paramètres de requête** :
+    -   `facet.field`: Spécifie les champs à inclure dans les facettes de la réponse.
+    -   `rows`: Définit le nombre de résultats à retourner.
+    -   `start`: Indique le point de départ pour la récupération des résultats (généralement 0 pour commencer depuis le début).
+
+#### Exemple de requête complète
+Cette requête permet de récupérer les détails des jeux de données, y compris leurs métadonnées.
+
+    https://data.anfr.fr/d4c/api/datasets/2.0/search/facet.field=%5B%22organization%22,%22tags%22,%22themes%22,%22features%22%5D&rows=12&start=0
+
+
+### Traitement de la réponse JSON
+
+-   **Extraction de la date de dernière mise à jour** :
+    -   Après avoir reçu la réponse JSON de l'API, l'application cherche l'objet du jeu de données spécifique par son `id`.
+    -   L'objet contient un tableau `resources`, où chaque ressource a sa propre date de dernière modification (`last_modified`).
+    -   L'application extrait la date de `last_modified` de la ressource correspondant à l'`id` du jeu de données d'intérêt.
