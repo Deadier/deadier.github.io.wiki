@@ -25,7 +25,7 @@ L'application "Cartographie des antennes mobiles" utilise l'[API de l'Agence Nat
 
 Cette URL effectue une recherche sur l'API pour récupérer des informations sur les antennes de téléphonie mobile de l'opérateur "FREE MOBILE" dans un rayon spécifié autour d'une latitude et longitude données. Elle est idéale pour obtenir un aperçu rapide des données dans une zone géographique précise.
 
-## API CKAN 2.0 de l'ANFR
+# API CKAN 2.0 de l'ANFR
 
 **Construction de l'adresse**:
 
@@ -42,7 +42,7 @@ Cette URL effectue une recherche sur l'API pour récupérer des informations sur
     
 4.  **`resource_id`** : Identifiant unique de la ressource (dataset) à interroger.
 
-### Exemple de requête à l'API CKAN 2.0
+## Exemple de requête à l'API CKAN 2.0
 
 Voici un exemple de requête utilisant l'API CKAN 2.0 pour obtenir des informations sur les antennes de différents opérateurs et générations de réseau :
 
