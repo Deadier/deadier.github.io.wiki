@@ -1,6 +1,3 @@
-
-### Page d'accueil
-
 #### Introduction
 
 Le projet "Cartographie des antennes mobiles" vise à fournir une visualisation interactive des emplacements des antennes de téléphonie mobile en France. Cet outil est conçu pour permettre aux utilisateurs de visualiser facilement les antennes des différents opérateurs télécoms dans une région spécifique, ainsi que de connaître le nombre de pylônes et les générations de réseaux mobiles disponibles.
