@@ -66,6 +66,13 @@ L'application "Cartographie des antennes mobiles" utilise l'[API de l'Agence Nat
 -   `lang=fr`: Langue des résultats.
 
 
+##### Exemple d'URL pour le téléchargement via l'API 1.0
+
+    https://data.anfr.fr/d4c/api/records/1.0/search/facet=sup_id&rows=1000&dataset=observatoire_2g_3g_4g&refine.adm_lb_nom=FREE%20MOBILE&refine.statut=En%20service&refine.statut=Techniquement%20op%C3%A9rationnel&lang=fr&geofilter.distance=45.626322,5.161038,5000
+
+
+Cette URL effectue une recherche sur l'API pour récupérer des informations sur les antennes de téléphonie mobile de l'opérateur "FREE MOBILE" dans un rayon spécifié autour d'une latitude et longitude données. Elle est idéale pour obtenir un aperçu rapide des données dans une zone géographique précise.
+
 #### API CKAN 2.0 de l'ANFR
 
 **Construction de l'adresse**:
@@ -83,7 +90,7 @@ L'application "Cartographie des antennes mobiles" utilise l'[API de l'Agence Nat
     
 4.  **`resource_id`** : Identifiant unique de la ressource (dataset) à interroger.
 
-#### Exemple de requête à l'API CKAN 2.0
+##### Exemple de requête à l'API CKAN 2.0
 
 Voici un exemple de requête utilisant l'API CKAN 2.0 pour obtenir des informations sur les antennes de différents opérateurs et générations de réseau :
 
@@ -100,7 +107,7 @@ L'application offre une fonctionnalité de visualisation cartographique pour aff
 
 Pour visualiser les antennes sur une carte, l'application construit une URL spécifique qui intègre l'API de visualisation de l'ANFR. Voici comment cette URL est formée :
 
--   **Adresse de vase** : L'adresse de base pour la visualisation est `https://data.anfr.fr/visualisation/frame/map/`.
+-   **Adresse de base** : L'adresse de base pour la visualisation est `https://data.anfr.fr/visualisation/frame/map/`.
     
 -   **Paramètres de requête** :
     
@@ -111,7 +118,7 @@ Pour visualiser les antennes sur une carte, l'application construit une URL spé
     5.  `geofilter.distance` : Définit la zone de recherche avec latitude, longitude et rayon.
     6.  `location` : Paramètres de zoom et position pour la carte.
 
-#### Exemple d'URL pour la visualisation cartographique
+##### Exemple d'URL pour la visualisation cartographique
 
     `https://data.anfr.fr/visualisation/frame/map/?id=observatoire_2g_3g_4g&refine.statut=En%20service&refine.statut=Techniquement%20op%C3%A9rationnel&refine.adm_lb_nom=SFR&refine.adm_lb_nom=FREE%20MOBILE&refine.adm_lb_nom=BOUYGUES%20TELECOM&refine.adm_lb_nom=ORANGE&refine.generation=2G&refine.generation=3G&refine.generation=4G&refine.generation=5G&geofilter.distance=45.469613345378,4.774427414231468,2581.0478530077257&location=13,45.47073,4.7794` 
 
@@ -137,7 +144,7 @@ Pour télécharger les données, une URL spécifique est construite qui pointe v
     5.  `geofilter.distance` : Définit la zone de recherche avec latitude, longitude et rayon.
     6.  `resource_id` : Identifiant unique de la ressource à télécharger.
 
-#### Exemple d'URL pour le téléchargement
+##### Exemple d'URL pour le téléchargement
 
     https://data.anfr.fr/d4c/api/records/2.0/downloadfile/format=json&refine.statut=En+service&refine.statut=Techniquement+op%C3%A9rationnel&refine.adm_lb_nom=SFR&refine.adm_lb_nom=FREE+MOBILE&refine.adm_lb_nom=BOUYGUES+TELECOM&refine.adm_lb_nom=ORANGE&refine.generation=2G&refine.generation=3G&refine.generation=4G&refine.generation=5G&geofilter.distance=45.469613345378,4.774427414231468,2581.0478530077257&resource_id=88ef0887-6b0f-4d3f-8545-6d64c8f597da
 
