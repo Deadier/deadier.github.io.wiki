@@ -51,6 +51,34 @@ Voici un exemple de requête utilisant l'API CKAN 2.0 pour obtenir des informati
 
 Cette requête retourne des informations sur les antennes en service et techniquement opérationnelles pour les opérateurs SFR, FREE MOBILE, BOUYGUES TELECOM, et ORANGE, et couvre les générations de réseau de 2G à 5G.
 
+# Récupérer le nombre de pylône pour une zone spécifiée
+## Requête API pour le nombre de pylônes uniques
+1.  **URL de l'API** : L'URL de base pour la requête est typiquement `https://data.anfr.fr/d4c/api/records/1.0/search/`. Cette URL est ensuite complétée par plusieurs paramètres.
+    
+3.  **Paramètres utilisés** :
+    -   `facet=sup_id` : Ce paramètre demande à l'API de regrouper les résultats par identifiant unique de support (pylône).
+    -   `rows=1000` : Limite le nombre de résultats à 1000, ce qui est généralement suffisant pour couvrir la plupart des zones géographiques.
+    -   `dataset=observatoire_2g_3g_4g` : Spécifie le jeu de données à interroger, ici les installations des réseaux mobiles.
+    -   `refine.statut` : Filtre les antennes par leur statut (ex. "En service", "Techniquement opérationnel").
+    -   `geofilter.distance` : Spécifie la zone de recherche avec latitude, longitude et rayon.
+    -   `lang=fr` : Optionnel, définit la langue de la réponse (français dans ce cas).
+
+### Exemple d'URL complète
+
+    https://data.anfr.fr/d4c/api/records/1.0/search/facet=sup_id&rows=1000&dataset=observatoire_2g_3g_4g&refine.statut=En%20service&refine.statut=Techniquement%20op%C3%A9rationnel&lang=fr&geofilter.distance=45.626264,5.161091,2498
+
+## Traitement de la Réponse de l'API
+
+Lorsque la réponse de l'API est reçue, elle est traitée de la manière suivante :
+
+1.  **Extraction des données** :
+    
+    -   La réponse est d'abord convertie en format JSON.
+    -   L'application analyse ensuite les données pour compter le nombre unique d'identifiants de support (`sup_id`), ce qui représente le nombre total de pylônes uniques.
+2.  **Calcul du nombre total de pylônes uniques** :
+    
+    -   Le calcul est effectué en comptant le nombre d'entrées uniques dans le groupe `facet_fields` de la réponse JSON.
+
 # Visualisation des données sur une cartographie
 
 L'application offre une fonctionnalité de visualisation cartographique pour afficher les données des antennes de téléphonie mobile sur une carte. Cette visualisation est rendue possible grâce à l'API de visualisation de l'ANFR.
